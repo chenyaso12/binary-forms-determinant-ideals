@@ -1,0 +1,951 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ord}{\operatorname{ord}}
+\allowdisplaybreaks
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\lc}{\operatorname{lc}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Recovering binary forms of splitting type\\from determinant ideals}
+\author{Pengcheng Chen}\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $G$ be a binary form of degree $d\ge3$ over $\C[T]$ with
+nonconstant discriminant. A vertex $H$ of degree $d$ in its
+solution graph determines a presentation of splitting type.
+For a solution direction $E$ outside the closed neighbourhood of
+$H$, the unordered row of determinant ideals from $E$ to the $d$
+neighbours of $H$ determines the form with $H$ and $E$ marked,
+up to a change of basis and constant scaling. We characterize the
+rows that occur and construct an inverse. A degree gap controls
+the possible changes of presentation.
+
+For $d\ge5$, any $d-1$ entries determine the entire row. The proof
+compares two possible completions and treats quintics separately.
+We give finite recovery procedures, including a search by univariate
+factorization that retains all root multiplicities. Two deletions
+can lose even the unmarked class. In degrees three and four one
+deletion can do so. These bounds require no classification of
+extra solutions. For a specified list of solutions we also give
+direct recovery formulas.
+\end{abstract}
+
+\section{The marked problem}
+Let $A=\C[T]$. A binary form $G\in A[X,Y]$ has degree $d\ge3$
+and $\disc G\notin\C$. A vertex is a column $v\in A^2$ with
+$G(v)\in\C^\times$, modulo constant multiples. Each column is
+unimodular. Write $[v,w]=\det(v,w)$ and join two vertices if
+$[v,w]\in\C^\times$. The principal ideal $([v,w])$ is independent
+of representatives. Different vertices have nonzero determinant,
+since proportional unimodular columns differ by a unit.
+For $c\in\C^\times$ and $L\in\GL_2(A)$ we use
+\[
+ \disc(cG\circ L)=c^{2d-2}\det(L)^{d(d-1)}\disc G.
+\]
+Indeed the discriminant is, up to convention, the product of squared
+brackets of the linear factors over a splitting field. Each bracket
+acquires one determinant, and scaling one factor gives the stated
+power of $c$. Thus the discriminant changes only by a unit here.
+Mark an ordered pair $(H,E)$ of distinct nonadjacent vertices such
+that $H$ has $d$ neighbours $B_1,\ldots,B_d$. Two marked forms
+$(G,H,E)$ and $(G',H',E')$ are equivalent if some $L\in\GL_2(A)$
+takes $H$ to $H'$ and $E$ to $E'$ and satisfies $G'\circ L=cG$
+for some $c\in\C^\times$. Unmarked equivalence drops both conditions
+on the directions. Neither equivalence allows a substitution in $T$.
+Record only the unordered multiset
+\[
+              \mathcal D=\{\,([E,B_i]):1\le i\le d\,\}.
+\]
+Call a row \emph{admissible} if it arises in this way.
+In particular $([E,H])$ is not part of the data. Call a vertex
+of degree $d$ a full vertex, and a vertex outside the closed
+neighbourhood of $H$ an extra vertex relative to $H$.
+
+For splitting-type Thue equations see Ziegler~\cite{Z07,Z10}.
+The expansion below also appears in Chen~\cite[Lemma~2.1]{Chen}.
+The full-row test in Section~2 and the changes of presentation
+in Section~3 apply to every admissible marking. Section~4 supplies
+the lower bounds. The one-deletion theorem in Section~\ref{sec:omit}
+uses only the full-row test and a degree gap for its uniqueness
+assertion. The list in Section~\ref{sec:list} supplies a separate
+direct algorithm. Section~8 specifies the consequences of assuming
+that the list is exhaustive.
+
+\begin{lemma}[Recognition]\label{rec}
+Every vertex has at most $d$ neighbours. A vertex with $d$ neighbours
+can be made $H=[1:0]$ with
+\[
+ F_K(X,Y)=\prod_{i=1}^d(X-k_iY)+Y^d,\qquad B_i=[k_i:1],
+\]
+where the $k_i\in A$ are distinct and some difference is nonconstant.
+Conversely every such presentation satisfies the discriminant
+condition and has this vertex and these neighbours.
+\end{lemma}
+\begin{proof}
+Take a representative $v$ of the vertex with $G(v)=1$ and complete
+it to a basis $v,w$. Each neighbour has a unique representative
+$kv+w$. Thus $h(Z)=G(Zv+w)$ is monic of degree $d$ and takes nonzero
+constant values at the corresponding parameters. Given $d$ of them,
+not all their differences can be constant. Otherwise interpolation
+of $h(Z+k_1)-Z^d$ at the $d$ distinct constants $k_i-k_1$ would
+make the transformed form constant, contrary to its discriminant.
+Parameters in different classes modulo constants have equal values
+since their difference divides the difference of their values.
+Comparison across classes now gives a common value $b$ for all
+neighbours. Thus there are exactly $d$ and $h-b$ splits. Dividing
+$w$ and the parameters by a $d$th root of $b$ gives the assertion.
+
+Conversely put $\Delta_i=\prod_{j\ne i}(k_i-k_j)$ and
+$S_i=\deg\Delta_i$. Each $S_i$ is positive, since for each $i$
+at least one difference from $k_i$ is nonconstant.
+In $F_K(Z,1)=0$ substitute $Z=k_i+u/\Delta_i$. This gives
+$1+u\prod_{j\ne i}(1+u/(\Delta_i(k_i-k_j)))=0$, with simple
+initial root $-1$ at infinity. Lifting recursively in $T^{-1}$
+gives roots $\alpha_i$ with $\deg(\alpha_i-k_i)=-S_i$.
+Here and below a Laurent series has its highest exponent as degree,
+with $\deg 0=-\infty$. The root differences have the degrees of the
+$k_i-k_j$. Hence $\deg\disc F_K=2\sum_{i<j}\deg(k_i-k_j)>0$.
+The asserted neighbours are immediate.
+\end{proof}
+
+\section{Intrinsic test and reconstruction}
+\begin{theorem}\label{row}
+The row $\mathcal D$ is a complete invariant of the marked problem.
+More precisely, let $p_1,\dots,p_d$ be monic generators of a proposed
+row of nonzero ideals and put $P=\prod p_i$. The row occurs if and
+only if the following tests pass.
+\begin{enumerate}
+\item $\deg P=dn$ for an integer $n>0$. Take the monic Laurent
+$d$th root at infinity and its polynomial part $Q=[P^{1/d}]_+$.
+Require $\beta=Q^d-P\in\C^\times$.
+\item There are constants $a_i\in\C^\times$, $a_1=1$, with
+$a_i p_i\equiv p_1\pmod Q$.
+\item The polynomials $h_i=(p_1-a_ip_i)/Q$ are distinct and some
+difference is nonconstant.
+\end{enumerate}
+If they pass, choose $\rho^d=-1/\prod_i a_i$. An inverse is
+\[
+             K=\{\rho h_i\},\qquad H=[1:0],\quad
+             E=[\rho p_1:Q],\qquad G=F_K .
+\]
+\end{theorem}
+\begin{proof}
+The row is invariant since a change of basis multiplies all
+determinants by a unit. In the coordinates of Lemma~\ref{rec} put
+$E=[X:Y]$, $F_K(X,Y)=1$. Here $Y$ is nonconstant by the assumption
+on $E$. Write
+\[
+        X-k_iY=u_i p_i,\qquad u_i\in\C^\times,\qquad
+        \Big(\prod_i u_i\Big)P=1-Y^d.
+\]
+Writing $y=\lc Y$, monicity gives $\prod_i u_i=-y^d$ and
+$P=(Y/y)^d-y^{-d}$. The monic $d$th root has polynomial part $Y/y$
+because the binomial correction has degree $-(d-1)\deg Y<0$.
+This proves the first test and recovers the missing ideal $(Y)$.
+
+Each $p_i$ is invertible modulo $Q$ because $P\equiv-\beta\bmod Q$.
+Consequently the constants in the second test are unique, and
+$a_i=u_i/u_1$ work. Use full remainders even for repeated roots of
+$Q$. Equal generators would give equal $a_i$ and hence equal $h_i$.
+Subtraction gives
+\[
+      h_i=(k_i-k_1)y/u_1,\qquad (u_1/y)^d=-1/\prod_i a_i.
+\]
+So the third test holds. With $\rho=u_1/y$ the output is the
+translation of the original centres by $-k_1$. The extra direction
+becomes $[X-k_1Y:Y]=[\rho p_1:Q]$. Any other choice of $\rho$ multiplies
+all centres and the first coordinate by the same $d$th root of unity,
+an allowed change. Explicitly, changing the reference to $j$ permits
+$a'_i=a_i/a_j$, $h'_i=(h_i-h_j)/a_j$ and $\rho'=\rho a_j$.
+This translates all centres by $-\rho h_j$ and acts on the extra
+column by the same shear.
+
+Conversely the displayed output satisfies
+$\rho p_1-\rho h_i Q=\rho a_i p_i$ and
+$F_K(\rho p_1,Q)=-P+Q^d=\beta$. This gives the required direction
+outside the closed neighbourhood, and Lemma~\ref{rec} completes
+the proof. Reordering the input gives the same marked class by the
+necessity argument applied to this output.
+\end{proof}
+
+\paragraph{Independent checks on the row test.}
+In degree three the rows with generators
+\[
+ \{1,T^3-1,T^3+1\},\qquad
+ \{1,(T-1)(T^2-T+1),(T+1)(T^2+T+1)\}
+\]
+both give $P=T^6-1$ and $Q=T^2$. The first is realized by
+$K=\{0,T,-T\}$ and $[1:T^2]$. The second passes proportionality
+at $T=0$, but the last two generators have nonzero linear terms
+and the second test fails modulo $T^2$.
+The row $\{1,1,T^3-1\}$ passes the first two tests but gives two
+equal centres. Taking $p_i=T-\zeta_i$ for all cube roots of unity
+instead gives $Q=T$ and $a_i=\zeta_1/\zeta_i$. The $h_i=1-a_i$
+are distinct constants, so nonconstancy must also be checked.
+\paragraph{Forgetting the marks.}
+For forms admitting such a pair, unmarked equivalence is equivalent
+to the existence of a common row among their admissible markings.
+An equivalence transports a marking. Conversely one common row gives
+an equivalence by the theorem. Different choices of a marking on
+one form need not give identical observations. For example, let
+$K=\{0,1,-1-T\}$. For the marks $([1:0],[1:T])$ the row is
+generated by $1,T-1,T^2+T+1$. With marks $([0:1],[-1-T:1])$
+the neighbours of $[0:1]$ are $[1:0],[1:1],[1:T]$, giving
+$1,T+2,T^2+T+1$.
+
+\section{Full vertices and changes of presentation}\label{sec:full}
+The following argument uses only the Laurent expansions in
+Lemma~\ref{rec}. We write $\mu_j$ for the group of $j$th roots of unity.
+
+\begin{lemma}\label{gap}
+For every extra vertex $[X:Y]$ with $n=\deg Y>0$ there is a unique
+$i$ with $\deg(X-k_iY)<n$. The row has one entry of degree $n-S_i$
+and the others have degrees $n+\deg(k_i-k_j)$, $j\ne i$.
+In particular its shortest entry singles out $i$.
+For this $i$ include $B_i$ at height $n=0$. Two distinct vertices
+assigned to $i$ have different heights, and for heights $n<n'$
+their determinant has degree
+\[
+                       n'-(d-1)n-S_i .
+\]
+Every extra vertex has degree at most two in the solution graph.
+\end{lemma}
+\begin{proof}
+The Laurent degrees of the $d$ factors $X-\alpha_jY$ sum to zero.
+Their pairwise differences have positive degree $n+\deg(k_j-k_l)$.
+Thus precisely one factor has negative degree, say that for $i$.
+For $j\ne i$ the degree is $n+\deg(k_i-k_j)$ by subtraction.
+Consequently
+\[
+ \deg(X-\alpha_iY)=-(d-1)n-S_i,\qquad
+ \deg(X-k_iY)=n-S_i
+\]
+for $n>0$, since the two terms in the latter comparison differ
+in degree by $dn$. This proves the row assertion. The first
+identity also holds at $B_i$ for $n=0$.
+
+In the determinant replace $X$ and $X'$ by $X-\alpha_iY$ and
+$X'-\alpha_iY'$. Equal heights would give a polynomial determinant
+of negative degree, forcing the same vertex. For $n<n'$ the term
+of higher degree gives the formula. For different indices $i,j$
+and at least one positive height the determinant has degree
+$n+n'+\deg(k_i-k_j)>0$, by expanding around $k_i,k_j$.
+An extra vertex has no edge to $H$ and at most one neighbour of
+smaller and one of larger height at its own index.
+\end{proof}
+
+If the ideal $([E,H])=(Q)$ is supplied, any one missing row entry
+can be recovered in every degree. At most one entry is a unit by
+Lemma~\ref{gap}, so at least one known generator $p$ is nonconstant.
+The remainder of $Q^d$ modulo $p$ is $\beta$ for monic $Q$.
+Divide $Q^d-\beta$ by the product of the known monic generators.
+Without a promise of validity, first reject constant $Q$ or
+observations with no nonconstant generator. Require a constant
+nonzero remainder and a polynomial quotient and apply Theorem~\ref{row} to the completed
+row, also comparing the reconstructed $Q$ with the one supplied.
+The missing ideal here is one of the $([E,B_i])$, while $([E,H])$
+is given separately.
+
+\begin{prop}\label{second}
+Besides $H$, at most one vertex is full. It occurs exactly when,
+after translating that centre to zero,
+\begin{equation}\label{special}
+ K=\{0\}\cup C\cup\{U\},\qquad C=\mu_d\setminus\{r,s\},
+ \quad r,s\in\mu_d,\quad r\ne s,\quad\deg U>0.
+\end{equation}
+It is $[0:1]$ and its unique extra neighbour relative to the
+original $H$ is $[1:(r+s-U)/(rs)]$.
+\end{prop}
+\begin{proof}
+By Lemma~\ref{gap} only a $B_i$ can be a second full vertex.
+If the class of $k_i$ modulo constants has size $b$, it has $b$
+basic neighbours including $H$. It has at most one extra neighbour,
+necessarily of height $S_i$. Thus $b=d-1$ is required. Translate
+$k_i$ to zero, write $C$ for the $d-2$ nonzero constants and $U$
+for the one nonconstant centre. An extra neighbour must have the
+form $[1:Y]$. Its constant value is one by reduction modulo $Y$, so
+\[
+          (1-UY)\prod_{c\in C}(1-cY)=1-Y^d.
+\]
+This forces $\prod_{c\in C}(1-cZ)\mid 1-Z^d$ in $\C[Z]$.
+Indeed a nonzero remainder would still have smaller degree after
+substituting the nonconstant $Y$. Hence $C$ has exactly the stated
+form and cancellation yields $Y=(r+s-U)/(rs)$. Conversely this
+polynomial gives the required neighbour.
+
+If two origins in the constant class worked, their difference and
+its negative would both be in $\mu_d$, requiring even $d$.
+Normalize the two origins to $0,1$ by their difference. Every
+other point $z$ in the class would have $z,z-1\in\mu_d$ and
+hence would be one of the two primitive sixth roots of unity.
+For $d\ge6$ there are $d-3>2$ such points, and for $d=4$ neither
+sixth root belongs to $\mu_4$. This proves uniqueness.
+\end{proof}
+
+\begin{theorem}\label{changes}
+Two presentations are equivalent without marks precisely up to
+the affine operations $K\mapsto aK+b$, $a\in\mu_d$, $b\in A$,
+and, only in \eqref{special}, the additional operation
+$U\mapsto r+s-U$ keeping $C$ fixed.
+\end{theorem}
+\begin{proof}
+An equivalence fixing $H$ has, up to a scalar, the action
+$(X,Y)\mapsto(aX+bY,Y)$. It takes neighbours to neighbours, so
+$K'=aK+b$. Comparing the value at a neighbour and at $H$ forces
+$a^d=1$, which also suffices. Otherwise Proposition~\ref{second}
+applies. With $J(X,Y)=(Y,X)$ we have
+\[
+ F_K\circ J=F_{K^*},\qquad
+ K^*=\{0\}\cup C^{-1}\cup\{(r+s-U)/(rs)\}.
+\]
+Indeed $F_K(1,Z)-1$ is monic of degree $d$ and vanishes at zero,
+at $C^{-1}$ and at the indicated nonconstant root. Composing with
+$J$ reduces to a map fixing $H$, and $rs\, C^{-1}=C$.
+\end{proof}
+
+\begin{prop}\label{stab}
+Among the elements of $\GL_2(A)/\C^\times$ preserving the form
+up to constant scaling, the stabilizer of $H$ identifies with
+\[
+ \{a\in\mu_d:a(K-\bar k)=K-\bar k\},\qquad
+ \bar k=d^{-1}\sum_{k\in K}k .
+\]
+It acts freely on the extra vertices. This is the full projective
+stabilizer unless \eqref{special} holds. In that case the full
+group is trivial for $r+s\ne0$ and has order two for $r+s=0$.
+\end{prop}
+\begin{proof}
+The affine action forces $b=(1-a)\bar k$. If $[X:Y]$ is extra,
+fixing it would force $(1-a)X=bY$. Since $X,Y$ are coprime and
+$Y$ is nonconstant this requires $a=1,b=0$.
+In \eqref{special} an affine automorphism fixes the second full
+vertex and so fixes its unique extra neighbour. A swap requires
+an affine map from $K^*$ back to $K$. Its translation is zero by
+the uniqueness of the second full vertex in the two coordinates.
+Matching the moving centres gives $a(r+s-U)/(rs)=U$, hence
+$r+s=0$ and $a=-rs=r^2$. Conversely $r^2 C^{-1}=C$ then, and
+$(X,Y)\mapsto(r^2Y,X)$ realizes the swap and squares to a scalar.
+\end{proof}
+
+\section{Information lost by coarser observations}
+\begin{prop}
+Even in degree four, retaining the product of the row entries or
+retaining just three individual entries does not in general determine
+the unmarked equivalence class.
+\end{prop}
+\begin{proof}
+Let $\mathrm i^2=-1$. With $V$ nonconstant take
+\[
+ K_1=\{0,\mathrm i,-\mathrm i,T\},\quad
+ K_2(V)=\{0,-1,-\mathrm i,1+\mathrm i-\mathrm i V\}.
+\]
+The extra directions are $[1:T]$ and $[1:V]$. The products of
+the factors are $1-T^4$ and $1-V^4$. For $V=T$ the product ideals
+coincide. To lose one entry instead, put
+$V=(1-\mathrm i)T/2+(\mathrm i-1)/2$. The first three entries for
+$K_1$ have monic generators $1,T+\mathrm i,T-\mathrm i$.
+For $K_2(V)$ they come from $1,1+V,1+\mathrm i V$, giving the
+same three ideals.
+
+For inequivalence, the discriminants of $F_K(Z,1)$ have expansions
+\[
+ \disc_1=-4T^6+O(T^4),\qquad
+ \disc_2=-2\mathrm i\big(V^6+(-3+3\mathrm i)V^5+O(V^4)\big).
+\]
+For an explicit computation, write $f=Z^4+bZ^3+cZ^2+eZ+1$.
+Expanding the Sylvester determinant of $f,f'$ gives
+$\disc f=(4I^3-J^2)/27$, with
+$I=12-3be+c^2$ and $J=72c+9bce-27e^2-27b^2-2c^3$.
+Substituting the coefficients from the two products gives
+\begin{align*}
+ D_1&=-4T^6-23T^4+8T^2+144,\\
+ D_2&=-2\mathrm i V^6+6(1+\mathrm i)V^5-3V^4+14(\mathrm i-1)V^3\\
+    &\qquad+58\mathrm i V^2-76(1+\mathrm i)V+212 .
+\end{align*}
+For $V=aT+b$ the second ratio below is $(6b-3+3\mathrm i)/a$.
+The ratios of the coefficients at degrees five and six in $T$
+are $0$ for the first and $-3+3\mathrm i$ or $-12$ for the two
+choices of the second. A change of basis and constant scaling
+preserve this ratio. In particular no equivalence exists even
+after forgetting the marks.
+\end{proof}
+
+\begin{prop}\label{lower}
+In every degree $d\ge3$ even the product together with $d-2$
+individual entries can fail to determine the unmarked class.
+In degree three a single deletion can already lose the class.
+\end{prop}
+\begin{proof}
+For a pair $R=\{r,s\}$ of distinct $d$th roots of unity take
+\eqref{special} with $U=r+s-rsY$ for nonconstant $Y$.
+The extra vertex $[1:Y]$ gives entries generated by
+\begin{equation}\label{onerow}
+       1,\quad 1-cY\ (c\in\mu_d\setminus R),\quad
+                     (1-rY)(1-sY).
+\end{equation}
+Take $Y=T$ and compare $R=\{1,\xi\}$ with
+$R'=\{\xi,\xi^2\}$ for primitive $\xi\in\mu_d$. Both products
+are $1-T^d$, and $1$ and the $d-3$ common linear entries agree.
+An affine equivalence would have zero translation by the unique
+second full vertex, $R'=aR$ and $U'=aU$.
+The coefficients of $T$ give $a^2rs=ars$, so $a=1$, impossible.
+With the extra operation in Theorem~\ref{changes}, $U'$ would
+have zero constant term, whereas $\xi+\xi^2\ne0$.
+
+In degree three instead fix $C=\{1\}$ and take $Y=T$ and $2T-1$.
+The entries $1$ and $(1-Y)$ agree as ideals. The moving centres
+are $-1-T$ and $-2T$, and the only possible affine multiplier is
+one. Replacing $-1-T$ by $-1-(-1-T)=T$ does not help.
+\end{proof}
+\paragraph{With just the basic directions.}
+For any $d$ choose distinct real constants $b_i$ and take
+$k_i=s b_iT$ with $s>0$. All pairwise determinant ideals on the
+$d+1$ basic directions are independent of $s$. The discriminant
+has the same nonzero constant term (specialize to $Z^d+1$),
+but its leading coefficient varies as $s^{d(d-1)}$ by the root
+description in Lemma~\ref{rec}. These forms are pairwise inequivalent.
+This comparison uses only the designated basic observations.
+
+\paragraph{Degrees alone on the extra row.}
+Take $K=\{0\}\cup W\mu_{d-1}$, where $\mu_j$ denotes the $j$th
+roots of unity, and $W=sT$, $s>0$. The extra direction
+$[1:W^{d-1}]$ gives row generators up to units
+$1$ and $1-\zeta W^d$ for $\zeta\in\mu_{d-1}$.
+Their product is $1-W^{d(d-1)}$, so this direction has value one.
+The slopes have nonzero Vandermonde product. All row degrees agree
+across the family, yet the discriminant again separates its members.
+
+\section{A specified list of solutions}\label{sec:list}
+We now consider four explicit families from the companion
+classification \cite{T15}. The arguments below establish statements
+on this list directly. Only the extension to \emph{all} extra
+solutions at the end requires the exhaustiveness assertion of
+that manuscript.
+
+Translate a distinguished centre to zero and take $W,P$
+nonconstant. The nonzero offsets and a solution $[X_0:Y]$
+are as follows.
+\[
+\begin{array}{c|l|l}
+ &\text{Nonzero offsets}&(X_0,Y)\\ \hline
+ \mathrm{I} & W\mu_{d-1} & (1,W^{d-1})\\
+ \mathrm{II} & W(\mu_d\setminus\{1\}) & (W,1-W^d)\\
+ \mathrm{III} & (\mu_d\setminus R)\cup(W\mu_m+t)&(1,Y_R)\\
+ \mathrm{IV} & P,\ P^4-2P\quad(d=3) &(1-P^3,P^8-3P^5+3P^2)
+\end{array}
+\]
+In III let $1\le m\le d-2$ and $R\subset\mu_d$ have size $m+1$.
+For $m\ge3$ require a coset of $\mu_{m+1}$ in $\mu_d$. With $e_j$
+the elementary symmetric functions of $R$, put
+\[
+ t=e_1/m,\qquad
+ Y_R=\frac{e_m+(-1)^m(W^m-(-t)^m)}{e_{m+1}} .
+\]
+Thus $m=1$ gives \eqref{special} with $U=W+t$.
+The cubic parameters in IV occur already in
+Ziegler~\cite[p.~291, Conjecture~1]{Z07}, with
+$\kappa=P$ and $\lambda=P^4-2P$.
+
+\begin{lemma}\label{listed}
+Each displayed solution has value one. A set of centres on this
+list determines the type, distinguished centre and displayed extra
+direction uniquely among list descriptions. In III it determines
+$m,R$ in the translated coordinates.
+\end{lemma}
+\begin{proof}
+For I use the product above. For II the product of the linear
+factors is $W^d(1-Y^d)/(1-Y)=1-Y^d$. For III the identity needed is
+\[
+            (1-tY)^m-W^mY^m=\prod_{r\in R}(1-rY).
+\]
+As polynomials in a temporary variable the terms below degree $m$
+agree by the definition of $t$ when $m=2$ and the coset condition
+when $m\ge3$. The difference of the left and right sides is
+$(-1)^m e_{m+1}Y^m(Y-Y_R)$. In IV put $x=1-P^3$, $v=PY=1-x^3$.
+Then $P^4-2P=-P(1+x)$, and expansion gives
+\[
+ (1-x)x(x-v)(x+(1+x)v)+v^3=1-x.
+\]
+Division by $1-x=P^3$ proves the assertion.
+
+The difference degrees separate I and II as a group (one positive
+degree), III (zero and one positive degree) and IV (two positive
+degrees). For I and II, suppose two distinct origins worked.
+Normalize their difference to one, using ratios only. The other
+points $z$ would satisfy $|z|=|z-1|=1$ since both normalized
+differences are roots of unity. Thus $d\le4$ and $z$ must be a
+primitive sixth root, which belongs to neither $\mu_{d-1}$ nor
+$\mu_d$ in this range. At a fixed origin the ratio of distinct
+offsets distinguishes the two groups of roots of unity. In I
+the set gives $W^{d-1}$ and in II its negative sum gives $W$.
+
+In III the single nonsingleton class modulo constants has size
+$d-m$. For $m=1$ use Proposition~\ref{second}. For $m\ge2$ the
+sum of the offsets is zero, so the distinguished centre is the
+mean. The fixed offsets give $R$ and any moving one gives $W^m$.
+Finally the shorter edge in IV has endpoints $0,P$. Using $P$ as
+origin gives $-P,P^4-3P$, whereas the required second offset for
+$-P$ is $P^4+2P$. Thus the origin and $P$ are determined.
+\end{proof}
+
+An affine automorphism fixes the distinguished centre by this
+uniqueness and covariance of the list under multiplication by
+$\mu_d$ (in IV use $a^4=a$). Its multiplier acts freely by its
+cyclic group on the $d-1$ nonzero offsets. Its order divides both
+$d-1$ and $d$, so it is trivial. Proposition~\ref{stab} then gives
+the full projective stabilizer for every member of the list.
+
+\section{Recovering one omitted entry}\label{sec:omit}
+Fix $d$. We observe any $d-1$ individual ideals in arbitrary order,
+with multiplicities. The full product, the omitted entry and
+$([E,H])$ are all unknown.
+
+\begin{theorem}\label{unrestricted}
+For $d\ge5$ two admissible rows that agree after one deletion each
+have identical full rows. The least number of arbitrary individual
+entries guaranteeing recovery is $d-1$ for $d\ge5$ and $d$ for
+$d=3,4$, both for the marked class and for the unmarked class.
+\end{theorem}
+\begin{proof}
+Let $P$ be the product of the $d-1$ observed monic generators, and
+let $p,r$ be the two proposed missing monic generators. By
+Theorem~\ref{row} there are monic $Y,Z$ of respective degrees
+$n\ge N>0$ after reordering, and $\beta,\gamma\in\C^\times$, with
+\[
+              Pp=Y^d-\beta,\qquad Pr=Z^d-\gamma .
+\]
+Set $\delta=n-N$, $m=\deg p$, $m'=\deg r$, so $m-m'=d\delta$.
+By Lemma~\ref{gap}, a row at height $n$ has one short entry of
+degree $a<n$ and the rest have degrees $n+e_j$ where $e_j\ge0$
+and $\sum e_j=n-a$. In particular $m\le2n$ and $m'\le2N$.
+Every observed generator is coprime to both $Y$ and $Z$.
+
+Put $U=rY^d$, $V=pZ^d$, $C=U-V=\beta r-\gamma p$.
+If $C=0$, monicity gives $p=r$. Suppose otherwise and set $h=\deg C$.
+Since $U,V$ are distinct monic polynomials of equal degree in
+characteristic zero, $U'V-UV'$ is nonzero. Even when $Y,Z$ have
+a common factor, the product rule gives
+\[
+ U'V-UV'=Y^{d-1}Z^{d-1}
+ \big((r'p-rp')YZ+d\,rp(Y'Z-YZ')\big).
+\]
+The same determinant equals $UC'-U'C$. Comparing degrees gives
+\[
+ (d-1)(n+N)\le dn+m'+h-1 .
+\]
+Hence
+\begin{equation}\label{eq:gap5}
+         (d-2)n+\delta+1\le m+h\le2m\le4n.
+\end{equation}
+This excludes $d\ge6$. For the remainder let $d=5$.
+
+\paragraph{Three observed long entries.}
+Since $2m>3n+\delta$, the first row has lost a long entry.
+Its short entry $p_0$ has degree $a\le2n-m<N/2$, so it must be
+the short entry of the second row as well. Write the other three
+observations as $p_j$ of degree $n+e_j$, $1\le j\le3$. We have
+\[
+   a+\sum_{j=1}^3 e_j=2n-m<N/2,\qquad m'\ge N,\qquad N\ge3n/5,
+\]
+where the last inequality follows from $5\delta\le m\le2n$.
+Use $p_0$ as reference in both rows. The congruences of
+Theorem~\ref{row} give
+\[
+ p_j=u_jp_0+A_jY=v_jp_0+B_jZ,\quad u_j,v_j\in\C^\times,\quad
+ \deg A_j=e_j,\quad\deg B_j=e_j+\delta.
+\]
+
+We claim that $Y,Z$ are coprime. Put $G_0=\gcd(Y,Z)$.
+If $g=\deg G_0>0$, then $G_0^5\mid U-V$, so $5g\le h\le2n$.
+Reduction modulo $G_0$ gives $u_j=v_j$ since $p_0$ is a unit
+there. Hence $\operatorname{lcm}(Y,Z)$ divides $p_j-u_jp_0$.
+Comparing degrees gives $n+N-g\le n+e_j$. The smallest $e_j$
+is below $N/6$, so $g\ge N-e_j>5N/6\ge n/2$, a contradiction.
+
+Now $u_j=v_j$ would require $e_j\ge N$, so we can divide
+$A_jY-B_jZ=(v_j-u_j)p_0$ by $v_j-u_j$. The resulting coefficient
+of $Y$ is the unique representative of $p_0Y^{-1}$ modulo $Z$
+of degree below $N$. This also determines the coefficient of $Z$.
+Thus there are common polynomials $A,B$ with
+\begin{equation}\label{eq:plane5}
+ AY-BZ=p_0,\qquad p_j\sim AY-c_jp_0,\qquad c_j=-u_j/(v_j-u_j).
+\end{equation}
+Here $\sim$ denotes association by a nonzero constant.
+Theorem~\ref{row} excludes repeated generators, so the $c_j$ are
+distinct. None is zero or one since $u_jv_j\ne0$. All $e_j$ equal
+$e=\deg A<N/6$ and $\deg B=e+\delta$.
+The bound $m'=2n-a-3e-5\delta\ge N$ gives
+\begin{equation}\label{eq:size5}
+                    a+3e+4\delta\le n .
+\end{equation}
+Modulo $p_j$ we have $AY=c_jp_0$, $BZ=(c_j-1)p_0$ and
+$Y^5=\beta$, $Z^5=\gamma$. Taking fifth powers and eliminating
+$p_0^5$ in the second congruence requires division only by nonzero
+constants. We obtain
+\begin{equation}\label{eq:cong5}
+ p_j\mid p_0^5-\beta c_j^{-5}A^5,\qquad
+ p_j\mid\gamma B^5-\beta((c_j-1)/c_j)^5 A^5 .
+\end{equation}
+
+\paragraph{The case $5a<n+e$.}
+Since $5e<n+e=\deg p_j$, the first dividend in \eqref{eq:cong5}
+must be zero. Write $p_0=cA$ with $c\in\C^\times$.
+As $p_0$ is coprime to $Z$, so is $A$. Hence $D=B/A$ is polynomial and
+$DZ=Y-c$. Put $\xi_j=c_jc$. Then $\xi_j^5=\beta$ and
+$p_j\sim A(Y-\xi_j)$, so $Y-\xi_j\mid Z^5-\gamma$.
+Reducing $(DZ)^5=(Y-c)^5$ modulo $Y-\xi_j$ gives
+$\gamma D^5\equiv(\xi_j-c)^5$. If $D$ is constant, $|\xi_j-c|$
+is independent of $j$. This would put three distinct points on two
+circles with different centres.
+
+If $D$ is nonconstant, it has degree $\delta$, and
+\[
+       D^5-(\xi_j-c)^5/\gamma=Q_j(Y-\xi_j).
+\]
+The dividend is nonzero, so
+$0\le\deg Q_j=5\delta-n\le n/4<n$ by \eqref{eq:size5}.
+Subtract two of the equations. If the quotients differed,
+their difference times $Y$ would have degree at least $n$, while
+every remaining term has degree below $n$. Thus they agree.
+Since the $\xi_j$ are distinct, their common quotient is a nonzero
+constant $\lambda$. At any zero of $D$ we have $Y=c$. Substitution
+gives $(\xi_j-c)^5/\gamma=\lambda(\xi_j-c)$. Since $c_j\ne1$,
+we get $(\xi_j-c)^4=\lambda\gamma$ for all $j$, again impossible
+by the two circles.
+
+\paragraph{The case $5a\ge n+e$.}
+Now $a>e$. If $\delta>0$, the second dividend in \eqref{eq:cong5}
+has degree exactly $5(e+\delta)$, so $5(e+\delta)\ge n+e$.
+Together with \eqref{eq:size5} this forces equality in both degree
+bounds, since
+\[
+ 5n\ge5a+15e+20\delta\ge n+e+15e+4(n-4e)=5n.
+\]
+In particular $5a=5(e+\delta)=n+e$ and $m'=N$.
+The first divisibility in \eqref{eq:cong5} now gives
+\[
+           p_0^5-\beta c_j^{-5}A^5=\kappa(AY-c_jp_0).
+\]
+Since $p_0,Y$ are monic and $a>e$, the leading coefficients
+give $\kappa=1/\lc A$ independently of $j$. Subtracting the
+equations for $i\ne j$ yields
+\[
+ \beta(c_j^{-5}-c_i^{-5})A^5=\kappa(c_j-c_i)p_0 .
+\]
+The right side is nonzero. Hence $p_0\sim A^5$, giving $a=5e$ with
+$e>0$, $n=24e$ and $\delta=4e$. Substitution yields $A^5\mid AY$,
+so $A^4\mid Y$, contradicting coprimality of $p_0$ and $Y$.
+
+Finally, if $\delta=0$, the second dividend in \eqref{eq:cong5}
+has degree below $n+e$ and vanishes. Thus $A,B$ are proportional
+and \eqref{eq:plane5} gives $A=B$ by monicity of $Y,Z$.
+Now $Y-Z=p_0/A$ has degree $a-e>0$. At any of its zeros $p_0$
+vanishes, giving $\beta=\gamma$ since $p_0\mid P$. Thus
+$C=-\beta(Y^5-Z^5)/P$. The leading term of $(Y^5-Z^5)/(Y-Z)$
+is $5T^{4n}$, so
+\[
+ h=\deg(Y^5-Z^5)-\deg P=4n+a-e-(3n+3e+a)=n-4e.
+\]
+This gives $m+h=3n-a-7e\le3n$, contradicting \eqref{eq:gap5}.
+
+Thus the missing entry is unique. Theorem~\ref{row} gives the marked
+class. The lower bounds follow from Proposition~\ref{lower} and the
+quartic example in Section~4.
+\end{proof}
+
+\paragraph{Input checks for both recovery procedures.}
+Assume $d\ge5$. We use exact coefficient arithmetic and equality
+tests. Reject an observation containing the zero ideal. Let $P$
+be the product of the $d-1$ observed monic generators and put
+$s=\deg P$. For a valid completion with missing degree $m$ and
+height $n$ we have $s=dn-m$ and $0\le m\le2n$. Thus
+\[
+  \max(1,\lceil s/d\rceil)\le n\le\lfloor s/(d-2)\rfloor .
+\]
+Reject an empty range, in particular $s=0$, before either procedure.
+
+\paragraph{Recovery by elimination.}
+For each height $n$ in this range take monic unknowns $Y,p$ of
+degrees $n,dn-s$
+and impose $Pp=Y^d-\beta$, $\beta\ne0$, and tests 2 and 3 of
+Theorem~\ref{row} with $Q=Y$. The first test follows automatically.
+These are finite polynomial conditions on coefficients, since division
+is by monic polynomials. Split each nonvanishing requirement into
+the possible choices of a nonzero coefficient and adjoin an inverse
+for that coefficient. This produces finitely many polynomial systems.
+
+Discard inconsistent systems by a Gr\"obner basis test over $\C$.
+For a consistent system, Theorem~\ref{unrestricted} fixes $p$.
+If $dn=s$ then $p=1$. Otherwise eliminate all variables except
+one coefficient $u$ of $p$ at a time. If its unique value is $u_0$,
+then $u-u_0$ vanishes on the solution set. By the Nullstellensatz
+some positive power of $u-u_0$ lies in the ideal of the system.
+The monic generator of the elimination ideal in $\C[u]$ is therefore
+$(u-u_0)^j$ for some $j\ge1$. Its coefficient of $u^{j-1}$ is
+$-ju_0$, which recovers $u_0$ by field arithmetic. If no system
+is consistent, the observation admits no completion.
+
+\paragraph{Recovery by univariate factorization.}
+For $d\ge5$ and $s>0$, exact factorization over $\C$ gives a
+second finite procedure. Write
+$P=\prod_{\ell=1}^b(T-\alpha_\ell)^{s_\ell}$ with distinct roots,
+combining the multiplicities of shared factors across all entries.
+A valid completion has $Y^d\equiv\beta\pmod P$ and
+$s=dn-m\ge(d-2)n>n=\deg Y>0$.
+Put $c=Y(\alpha_1)$, so $c^d=\beta\ne0$. For each $\ell$ we have
+\[
+  Y/c\equiv \eta_\ell\pmod{(T-\alpha_\ell)^{s_\ell}},
+  \qquad \eta_\ell\in\mu_d,\quad \eta_1=1 .
+\]
+Indeed exactly one factor of $\prod_{\eta\in\mu_d}(Y/c-\eta)$
+vanishes at $\alpha_\ell$. It must carry the full multiplicity
+$s_\ell$ or more.
+
+For each of the $d^{b-1}$ choices, take the Chinese remainder
+representative $R$ of degree less than $s$. Discard constants
+and degrees outside the height range. In particular, if $b=1$,
+the sole representative is $1$ and no completion exists.
+For a valid choice $R=Y/c$ by the degree bound. Monicity recovers
+$c=1/\lc R$, $Y=cR$ and $\beta=c^d$. Since $R^d\equiv1\pmod P$,
+the quotient $p=(Y^d-\beta)/P$ is a monic polynomial.
+Apply all three tests of Theorem~\ref{row} to the proposed full
+row. Every valid completion is tested, and
+Theorem~\ref{unrestricted} gives at most one missing entry.
+If every choice fails, the observations are inadmissible.
+Both procedures work independently of the list in
+Section~\ref{sec:list}. We make no claim of polynomial running time.
+For observations from the list we can avoid both general elimination
+and univariate factorization.
+
+\subsection*{Explicit reconstruction on the list}
+
+\begin{prop}\label{omit}
+For $d\ge5$ and an observation arising from the displayed solutions
+of Section~\ref{sec:list}, the missing entry can be recovered by
+polynomial arithmetic, extraction of polynomial parts at infinity
+and finitely many trials among roots of unity.
+\end{prop}
+\begin{proof}
+For $d\ge5$ only I--III occur. Write $w=\deg W$ in each description.
+The following table gives the full degrees and multiplicities,
+with a superscript in parentheses recording multiplicity.
+\[
+\begin{array}{c|lll}
+ \mathrm{I}&0&(dw)^{(d-1)}\\
+ \mathrm{II}&w&((d+1)w)^{(d-1)}\\
+ \mathrm{III}&0&(mw)^{(d-1-m)}&((m+1)w)^{(m)}
+\end{array}
+\]
+In III there are at least two entries of degree $mw$ before
+deletion. Indeed $m=d-2\ge3$ would require $d-1\mid d$.
+
+An invertible complex affine map taking three distinct points of
+the unit circle to that circle has translation zero. Indeed the
+image circle is determined by three points.
+
+\paragraph{No unit among the observations.}
+With one observed degree we can have I or II after deleting the
+shortest entry. In I the remaining generators $1-\zeta W^d$
+are pairwise coprime. In II all generators share $W$.
+With two positive degrees, the larger divided by the smaller is
+$d+1$ in II and at most two in III. Thus the type is determined.
+In I and III restore the unit. In II the shorter entry is present
+exactly when two degrees occur. The gcd of the observed generators
+recovers $W$ up to scalar, since the longer entries are generated by
+\[
+           W(W^d-\delta),\qquad
+           \delta\in\{1-\zeta^{-1}:\zeta\in\mu_d,\ \zeta\ne1\}.
+\]
+For two completions write $W'=cW$. At least $d-2\ge3$ longer
+entries agree, so multiplication by $c^d$ takes three distinct
+points of the circle with centre $1$ and radius $1$ back to that
+circle. Its image centre is $c^d$, hence $c^d=1$ and the rows agree.
+For explicit recovery take the monic gcd $V$ and write $W=\lambda V$.
+For a monic longer entry $p$, we have
+$p=V(V^d-\delta/\lambda^d)$. Try the finitely many values
+$\lambda^d=\delta/(V^d-p/V)$ from the display. Each determines
+all the monic generators, so we can compare the entire observed
+multiset without extracting $\lambda$.
+
+\paragraph{The unit is observed.}
+Suppose only one positive degree remains. Either we have I, or
+we have III with $m=1$ and the quadratic entry of \eqref{onerow}
+omitted. These cases cannot agree. In I the nonunit ideals have generators
+$W^d-\eta$ for distinct $\eta\in\mu_{d-1}$. In the other case
+they have generators $Y'-\nu$ with $\nu\in\mu_d$.
+Equality of ideals gives $Y'=aW^d+b$ and $\nu=a\eta+b$ on all
+matched entries, since comparison of leading coefficients fixes
+the same $a$. At least three matches force $b=0$, but the ratio
+of distinct matched phases cannot belong to both groups.
+
+To test I, choose a monic nonunit generator $p$. First require
+$d\mid\deg p$, so the monic Laurent root exists in $\C((T^{-1}))$.
+Set $V=[p^{1/d}]_+$ and $h=V^d-p$. In I we have $V=W/\lc W$
+and $h\in\C^\times$. Check that $h$ is a nonzero constant and that
+the observed nonunit generators form a submultiset of
+\[
+                    \{V^d-h\eta:\eta\in\mu_{d-1}\}.
+\]
+These conditions suffice, since taking $W=\lambda V$ with
+$\lambda^d=h^{-1}$ realizes exactly this set together with the unit.
+The set itself requires no choice of $\lambda$. If any test for I
+fails, including divisibility of the degree, the list promise forces
+III with $m=1$.
+
+It remains to compare two completions in III. If both positive
+degrees occur, their ratio determines $m$, and the multiplicities
+determine which degree was deleted. The one-degree case just
+considered within III has $m=1$. At least one generator of
+degree $mw$ is matched in all cases. Thus $Y'=aY+b$, $a\ne0$,
+sending each matched linear level $c^{-1}$ to a level in $\mu_d$.
+
+For $m=1$ a matched quadratic entry also sends its two levels
+$r^{-1},s^{-1}$ to the corresponding unordered pair by
+\eqref{onerow}. Here substitution of a nonconstant polynomial
+into a one-variable polynomial is injective. Whether or not the
+quadratic is observed, at least $d-2$ distinct levels are matched.
+Thus $b=0$ and $a\in\mu_d$. To find $Y$, use two retained linear
+entries (there are at least $d-3\ge2$). Try distinct levels
+$\eta_1,\eta_2\in\mu_d$ and solve
+$Y=\eta_1+y p_1=\eta_2+y p_2$ for $y=\lc Y$, with $p_1,p_2$
+their monic generators. Check the resulting list \eqref{onerow}
+over all missing pairs of phases.
+
+For $m\ge2$ we can compute $Y^d$ directly. Write $V=W/\lc W$
+and $Y=\nu+\Gamma V^m$ with $\Gamma\ne0$. A monic entry of degree
+$mw$ has the form
+\[
+           p=V^m+q,\qquad q=(\nu-\eta)/\Gamma,
+           \quad \eta\in\mu_d.
+\]
+Thus $V=[p^{1/m}]_+$ and $q=p-V^m$ are known, even when $q=0$.
+At least one longer entry is retained. Its monic generator is
+proportional to $1-(t+\zeta W)Y$. When written as a polynomial in
+$V$, the coefficient $b_1$ of $V$ is $\nu/\Gamma$ by comparison
+with the leading term of degree $m+1$ in $V$. This representation
+is unique and is found by successive leading-term subtraction.
+Since $m\ge2$ the degree-one term is distinct from the term
+of degree $m$. Consequently
+\[
+      b_1-q=\eta/\Gamma\ne0,\qquad
+      Y^d=\left(\frac{V^m+b_1}{b_1-q}\right)^d.
+\]
+
+Thus in III the products $1-Y^d$ agree, so division by the observed
+entries recovers the omitted ideal. This division is in principal
+ideals, or equivalently uses the monic associate of $1-Y^d$.
+This procedure uses the list only for the explicit formulas.
+Uniqueness beyond the list follows from Theorem~\ref{unrestricted}.
+\end{proof}
+
+\section{Counting parameter families}
+Bound the degrees of differences by an integer $D\ge1$ and let
+$V_D=\{p\in A:\deg p\le D\}$. Take ordered tuples modulo translation
+by setting the first centre to zero. Work in the open subset of
+$V_D^{d-1}$ with distinct centres and some nonconstant difference.
+All component assertions concern reduced sets of complex points.
+Let $r_m$ count allowed sets $R$ in III. It equals $\binom d{m+1}$
+for $m=1,2$ in range, and otherwise equals $d/(m+1)$ if $m+1\mid d$
+and zero if not. A family includes the entire nonconstant parameter
+range. We count the components of the listed locus and then
+their images under the two equivalence relations. We identify
+families when their images agree.
+
+\begin{prop}
+For types I--III we count labelled components, their distinct
+unlabelled images and their distinct family images under unmarked
+basis equivalence, respectively. The counts are
+\begin{align*}
+ A_d&=d(d-2)!+d!+\sum_{m=1}^{d-2}(d!/m)r_m,\\
+ B_d&=2+\sum_{m=1}^{d-2}r_m,\\
+ N_d&=\tau(d)+\lfloor(d^2-1)/6\rfloor,
+\end{align*}
+where $\tau$ counts positive divisors. For $d=3$ and $D\ge4$
+add $6,1,1$ respectively for IV.
+\end{prop}
+\begin{proof}
+With the distinguished label at zero each assignment in I--III
+is an affine embedding $W\mapsto vW+w$ of $V_D$, $v\ne0$.
+Changing the origin label is linear on difference tuples. Removing
+constant parameters gives exactly the intersection with the open
+set. In IV the corresponding closed graph before removal is over
+$V_{\lfloor D/4\rfloor}$, with three choices of distinguished label
+and two of lower offset. Lemma~\ref{listed} separates types and
+distinguished labels. In III the fixed offsets determine $R$.
+For each distinguished label the $(d-1)!$ assignments are identified
+only by the common rotations in $\mu_{d-1}$ in I or $\mu_m$ in III.
+One moving coordinate determines $W$ up to this phase. In II the
+negative sum recovers $W$. This proves the labelled count, since
+the resulting distinct images are disjoint, relatively closed and
+irreducible. Forgetting labels leaves one family per type and,
+within III, one per $R$.
+
+Rotating by $a\in\mu_d$ sends $R$ to $aR$ and preserves the full
+parameter ranges (in IV use $a^4=a$). The extra swap keeps $R$
+fixed and preserves the range of $U$. Thus one equivalence between
+members identifies the entire ranges. Pairs have $\lfloor d/2\rfloor$
+rotation orbits. For $d\ge4$ triples have
+$\binom d3/d+(2/3)\mathbf1_{3\mid d}$ orbits by Burnside's formula.
+The identity fixes all triples. Among nonidentity rotations, only
+the two of order three, when present, fix triples, each fixing
+$d/3$ cosets. Each proper divisor $h\ge4$ of $d$ gives
+one coset orbit. Adding I and II gives
+\[
+ \tau(d)+(d^2-1)/6-\tfrac12\mathbf1_{2\mid d}
+                    -\tfrac13\mathbf1_{3\mid d}.
+\]
+Reduction modulo six gives the floor. For $d=3$ the two initial
+types and one pair orbit give three linear families directly.
+\end{proof}
+
+\section{Scope of the classification input}
+\emph{Exhaustiveness hypothesis.} For every set $K$ of centres as in
+Lemma~\ref{rec} and every extra solution direction relative to
+$H=[1:0]$, translation by one of the centres puts the offsets
+and the direction together in the list in
+Section~\ref{sec:list}. This is the necessity assertion of the
+classification theorem in \cite{T15}. It is not proved here.
+
+Under this hypothesis Lemma~\ref{listed} implies that a fixed
+presentation has at most one extra direction. It is isolated in
+II and IV and adjacent only to the distinguished basic neighbour
+in I and III by Lemma~\ref{gap}. The explicit recovery formulas in
+Proposition~\ref{omit} then apply to all admissible rows in degree at
+least five, and the counts in Section~7 exhaust the locus with an extra
+solution. Without this hypothesis the counts concern the specified
+families only. The full-row test, Theorem~\ref{unrestricted}, the
+changes of presentation, Proposition~\ref{stab} and the counterexamples
+are independent of the classification input.
+
+\paragraph{Provenance.}
+Recognition and the original changes of presentation appear in
+\cite{T12}, the parameter counts in \cite{T13}, and the list and
+geometric uniqueness argument in \cite{T15}. The determinant
+degree gap above gives a proof of the changes of presentation
+independent of exhaustiveness.
+\section*{AI-use disclosure}
+This manuscript was primarily generated with the assistance of AI. Independent human verification is not claimed.
+
+\begin{thebibliography}{T15}
+\small\raggedright\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\bibitem[C]{Chen} P. Chen,
+\href{https://aixiv.online/html/2612.10221v1}{\emph{Split Thue equations with strictly increasing degrees and a diameter criterion for units}},
+aiXiv:2612.10221v1, preprint.
+\bibitem[T12]{T12} \emph{Recognizing Thue equations of splitting type from determinants of their solutions}, internal manuscript.
+\bibitem[T13]{T13} \emph{The exceptional locus of split polynomial Thue forms and the number of distinct families}, internal manuscript.
+\bibitem[T15]{T15} \emph{Difference degrees and all solutions of split polynomial Thue equations over $\C[T]$}, internal manuscript, classification theorem and section on uniqueness for prescribed centres.
+\bibitem[Z07]{Z07} V. Ziegler,
+\href{https://doi.org/10.5802/jtnb.587}{\emph{Thomas' conjecture over function fields}},
+J. Th\'eor. Nombres Bordeaux 19 (2007), 289--309.
+\bibitem[Z10]{Z10} V. Ziegler,
+\href{https://doi.org/10.1216/RMJ-2010-40-2-723}{\emph{On Thue equations of splitting type over function fields}},
+Rocky Mountain J. Math. 40 (2010), 723--747.
+\end{thebibliography}
+\end{document}
